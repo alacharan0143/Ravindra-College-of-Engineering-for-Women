@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Enter Student Details</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f8fafc;
+            color: #1e293b;
+        }
+        .header {
+            background: linear-gradient(135deg, #0f172a, #1e1b4b, #312e81);
+            color: white;
+            text-align: center;
+            padding: 30px 20px;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+            position: relative;
+        }
+        .header::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #4f46e5, #818cf8, #4f46e5);
+        }
+        .header h1 { 
+            margin: 0 0 5px 0; 
+            font-size: 22px; 
+            font-weight: 800; 
+            letter-spacing: -0.5px;
+        }
+        .header p { 
+            margin: 0; 
+            opacity: 0.85; 
+            font-size: 13px; 
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: #c7d2fe;
+        }
+        
+        .container {
+            max-width: 580px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            text-decoration: none;
+            color: #64748b;
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 25px;
+            transition: color 0.2s, transform 0.2s;
+        }
+        .back-link:hover {
+            color: #4f46e5;
+            transform: translateX(-3px);
+        }
+        
+        .display-card {
+            background: #ffffff;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.02), 0 2px 4px -1px rgba(0, 0, 0, 0.01);
+            margin-bottom: 20px;
+            border: 1px solid #e2e8f0;
+        }
+        .display-card h2 { 
+            margin: 0 0 8px 0; 
+            color: #0f172a; 
+            font-size: 18px; 
+            font-weight: 800;
+            line-height: 1.4;
+        }
+        .display-card p { 
+            margin: 0; 
+            color: #64748b; 
+            font-size: 12px; 
+            font-weight: 500;
+        }
+
+        .input-card {
+            background: #ffffff;
+            padding: 30px 25px;
+            border-radius: 16px;
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.03);
+            border: 1px solid #e2e8f0;
+        }
+        .input-card h3 { 
+            margin: 0 0 18px 0; 
+            color: #0f172a; 
+            font-size: 16px; 
+            font-weight: 700;
+        }
+        
+        .search-box-container {
+            display: flex;
+            gap: 12px;
+        }
+        .search-input {
+            flex: 1;
+            padding: 14px 18px;
+            border: 1.5px solid #cbd5e1;
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 14px;
+            font-weight: 600;
+            text-transform: uppercase;
+            color: #0f172a;
+            background-color: #f8fafc;
+            transition: border-color 0.2s, background-color 0.2s, box-shadow 0.2s;
+        }
+        .search-input::placeholder {
+            color: #94a3b8;
+            font-weight: 500;
+            text-transform: none;
+        }
+        .search-input:focus {
+            outline: none;
+            background-color: #ffffff;
+            border-color: #4f46e5;
+            box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.1);
+        }
+        .submit-btn {
+            background: linear-gradient(135deg, #4f46e5, #7c3aed);
+            color: white;
+            border: none;
+            padding: 0 28px;
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: opacity 0.2s, transform 0.2s, box-shadow 0.2s;
+            box-shadow: 0 4px 6px -1px rgba(79, 70, 229, 0.2);
+        }
+        .submit-btn:hover { 
+            transform: translateY(-1px);
+            box-shadow: 0 10px 15px -3px rgba(79, 70, 229, 0.3);
+        }
+        .submit-btn:active {
+            transform: translateY(0);
+        }
+        .error-message { 
+            color: #ef4444; 
+            font-size: 13px; 
+            font-weight: 600;
+            margin-top: 12px; 
+            display: none; 
+            background-color: #fef2f2;
+            border-left: 3px solid #ef4444;
+            padding: 8px 12px;
+            border-radius: 0 6px 6px 0;
+        }
+        .footer { 
+            text-align: center; 
+            margin-top: 60px; 
+            font-size: 12px; 
+            color: #94a3b8; 
+            font-weight: 500;
+        }
+        @media (max-width: 480px) {
+            .header {
+                padding: 25px 15px;
+            }
+            .header h1 {
+                font-size: 18px;
+            }
+            .header p {
+                font-size: 11px;
+            }
+            .container {
+                margin: 20px auto;
+            }
+            .display-card {
+                padding: 16px;
+            }
+            .display-card h2 {
+                font-size: 16px;
+            }
+            .input-card {
+                padding: 20px 16px;
+            }
+            .input-card h3 {
+                font-size: 15px;
+            }
+            .search-box-container {
+                flex-direction: column;
+                gap: 12px;
+            }
+            .search-input {
+                padding: 12px 16px;
+            }
+            .submit-btn {
+                padding: 14px 15px;
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="header">
+    <h1>Ravindra College of Engineering for Women</h1>
+    <p>Results Portal</p>
+</div>
+
+<div class="container">
+    <a href="index.html" class="back-link">← Back to Examinations</a>
+
+    <div class="display-card">
+        <h2>I B Tech II Semester Regular Exams June 2026</h2>
+        <p>📅 09 Jul 2026, 02:34 PM</p>
+    </div>
+
+    <div class="input-card">
+        <h3>Enter Student Details</h3>
+        <div class="search-box-container">
+            <input type="text" id="rollNumberInput" class="search-input" placeholder="🔍 Enter Roll Number" autocomplete="off">
+            <button onclick="processSearch()" class="submit-btn">Get Results</button>
+        </div>
+        <div id="errorText" class="error-message">Invalid Roll Number. Please check and try again.</div>
+    </div>
+    
+    <div class="footer">
+        © 2026 Exam Results Portal. All rights reserved.
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
