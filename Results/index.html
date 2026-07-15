@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ravindra College of Engineering for Women - Results Portal</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f7f9fc;
+            color: #333;
+        }
+        .header {
+            background: linear-gradient(135deg, #0076de, #00529b);
+            color: white;
+            text-align: center;
+            padding: 20px 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        .header h1 { margin: 5px 0; font-size: 24px; }
+        .header p { margin: 5px 0 0; opacity: 0.9; font-size: 14px; }
+        
+        .container {
+            max-width: 600px;
+            margin: 30px auto;
+            padding: 0 15px;
+        }
+        .announcement {
+            background-color: #fff;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            border-left: 4px solid #e67e22;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+        .exam-card {
+            background: white;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 15px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+            border: 1px solid #eef2f5;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            text-decoration: none;
+            color: inherit;
+            transition: transform 0.2s, box-shadow 0.2s;
+            cursor: pointer;
+        }
+        .exam-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        .exam-info h3 {
+            margin: 0 0 8px 0;
+            color: #1a2a3a;
+            font-size: 18px;
+            line-height: 1.4;
+        }
+        .exam-date {
+            font-size: 12px;
+            color: #7f8c8d;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        .badge-new {
+            background: red;
+            color: white;
+            font-size: 10px;
+            font-weight: bold;
+            padding: 3px 6px;
+            border-radius: 3px;
+            margin-left: 10px;
+            animation: blink 1.5s infinite;
+        }
+        .arrow {
+            color: #0076de;
+            font-size: 20px;
+            font-weight: bold;
+        }
+        @keyframes blink {
+            0% { opacity: 1; } 50% { opacity: 0.4; } 100% { opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="header">
+    <h1>Ravindra College of Engineering for Women</h1>
+    <p>Results Portal</p>
+</div>
+
+<div class="container">
+    <div class="announcement">
+        📢 <strong>Dear Students,</strong><br>
+        The June 2026 Examination Results have been declared.
+    </div>
+
+    <!-- Target Exam Link pointing to exam.html -->
+    <a href="exam.html" class="exam-card">
+        <div class="exam-info">
+            <h3>I B Tech II Semester Regular Exams June 2026 <span class="badge-new">NEW</span></h3>
+            <div class="exam-date">📅 09 Jul 2026, 02:34 PM</div>
+        </div>
+        <div class="arrow">&gt;</div>
+    </a>
+
+    <!-- Alternative dummy listings for aesthetic completion -->
+    <div class="exam-card" style="opacity: 0.7;">
+        <div class="exam-info">
+            <h3>I B.Tech I Semester Supplementary Examinations July 2026</h3>
+            <div class="exam-date">📅 09 Jul 2026, 02:36 PM</div>
+        </div>
+        <div class="arrow">&gt;</div>
+    </div>
+</div>
+
+</body>
+</html>

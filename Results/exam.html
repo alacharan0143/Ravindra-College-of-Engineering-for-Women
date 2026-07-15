@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Enter Student Details</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f7f9fc;
+        }
+        .header {
+            background: linear-gradient(135deg, #0076de, #00529b);
+            color: white;
+            text-align: center;
+            padding: 20px 10px;
+        }
+        .header h1 { margin: 5px 0; font-size: 22px; }
+        .header p { margin: 2px 0; font-size: 13px; opacity: 0.8; }
+        
+        .container {
+            max-width: 550px;
+            margin: 30px auto;
+            padding: 0 15px;
+        }
+        .back-link {
+            display: inline-block;
+            text-decoration: none;
+            color: #555;
+            font-size: 14px;
+            margin-bottom: 20px;
+        }
+        .display-card {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+            margin-bottom: 20px;
+            border: 1px solid #eef2f5;
+        }
+        .display-card h2 { margin: 0 0 10px 0; color: #1a2a3a; font-size: 20px; }
+        .display-card p { margin: 0; color: #7f8c8d; font-size: 13px; }
+
+        .input-card {
+            background: white;
+            padding: 25px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+            border: 1px solid #eef2f5;
+        }
+        .input-card h3 { margin: 0 0 15px 0; color: #1a2a3a; font-size: 18px; }
+        
+        .search-box-container {
+            display: flex;
+            gap: 10px;
+        }
+        .search-input {
+            flex: 1;
+            padding: 12px 15px;
+            border: 1px solid #ced4da;
+            border-radius: 6px;
+            font-size: 14px;
+            text-transform: uppercase;
+        }
+        .search-input:focus {
+            outline: none;
+            border-color: #0076de;
+        }
+        .submit-btn {
+            background-color: #7fa4e9; /* Styled close to your original prototype color */
+            color: white;
+            border: none;
+            padding: 0 25px;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        .submit-btn:hover { background-color: #00529b; }
+        .error-message { color: #e74c3c; font-size: 13px; margin-top: 10px; display: none; }
+        .footer { text-align: center; margin-top: 50px; font-size: 12px; color: #95a5a6; }
+    </style>
+</head>
+<body>
+
+<div class="header">
+    <h1>Ravindra College of Engineering for Women</h1>
+    <p>Results Portal</p>
+</div>
+
+<div class="container">
+    <a href="index.html" class="back-link">← Back to Examinations</a>
+
+    <div class="display-card">
+        <h2>I B Tech II Semester Regular Exams June 2026</h2>
+        <p>📅 09 Jul 2026, 02:34 PM</p>
+    </div>
+
+    <div class="input-card">
+        <h3>Enter Student Details</h3>
+        <div class="search-box-container">
+            <input type="text" id="rollNumberInput" class="search-input" placeholder="🔍 ENTER ROLL NUMBER" autocomplete="off">
+            <button onclick="processSearch()" class="submit-btn">Get Results</button>
+        </div>
+        <div id="errorText" class="error-message">Invalid Roll Number. Please check and try again.</div>
+    </div>
+    
+    <div class="footer">
+        © 2026 Exam Results Portal. All rights reserved.
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
